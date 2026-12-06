@@ -7,6 +7,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
         html { scroll-behavior: smooth; }
 
@@ -152,6 +155,172 @@
         }
         .new-pub-glow:hover { transform: translateY(-2px) scale(1.02); }
 
+        /* ---------- CV popup: ARCADE theme ---------- */
+        #cvModal {
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            background: radial-gradient(ellipse at center, rgba(44, 12, 88, 0.94), rgba(4, 0, 14, 0.97));
+        }
+        #cvModal.flex { opacity: 1; }
+
+        .arcade-cabinet {
+            --neon-cyan: #22d3ee; --neon-pink: #f472b6; --neon-green: #4ade80; --neon-yellow: #facc15;
+            position: relative;
+            width: 100%;
+            max-width: 30rem;
+            margin: auto;
+            overflow: hidden;
+            background: #0a0420;
+            color: #e9d5ff;
+            font-family: 'Press Start 2P', 'Courier New', monospace;
+            border: 4px solid var(--neon-cyan);
+            border-radius: 10px;
+            box-shadow: 0 0 0 4px #0a0420, 0 0 0 7px var(--neon-pink),
+                        0 0 28px 6px rgba(34, 211, 238, 0.45), 0 0 70px 12px rgba(244, 114, 182, 0.28);
+        }
+        #cvModal.flex .arcade-cabinet {
+            animation: arcadeOn 0.45s ease-out, arcadeNeon 2.4s ease-in-out 0.45s infinite alternate;
+        }
+        @keyframes arcadeOn {
+            0%   { transform: scale(0.6, 0.04); filter: brightness(3); }
+            60%  { transform: scale(1.02, 1);   filter: brightness(1.6); }
+            100% { transform: scale(1, 1);      filter: brightness(1); }
+        }
+        @keyframes arcadeNeon {
+            from { box-shadow: 0 0 0 4px #0a0420, 0 0 0 7px var(--neon-pink), 0 0 22px 4px rgba(34, 211, 238, 0.35), 0 0 55px 8px rgba(244, 114, 182, 0.20); }
+            to   { box-shadow: 0 0 0 4px #0a0420, 0 0 0 7px var(--neon-pink), 0 0 34px 8px rgba(34, 211, 238, 0.60), 0 0 85px 16px rgba(244, 114, 182, 0.38); }
+        }
+        /* CRT scanlines across the whole cabinet */
+        .arcade-cabinet::after {
+            content: "";
+            position: absolute; inset: 0; z-index: 5;
+            pointer-events: none;
+            background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0, rgba(255, 255, 255, 0.045) 1px, transparent 1px, transparent 3px);
+        }
+
+        .arcade-hud {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 11px 50px 11px 14px;
+            font-size: 9px; letter-spacing: 0.5px;
+            background: #12062e;
+            border-bottom: 3px solid #7c3aed;
+        }
+        .arcade-p1 { color: #f87171; }
+        .arcade-hi { color: var(--neon-yellow); }
+        .arcade-close {
+            position: absolute; top: 6px; right: 8px; z-index: 6;
+            width: 28px; height: 28px;
+            border: 0; border-radius: 3px; cursor: pointer;
+            background: var(--neon-pink); color: #1a0020;
+            font-family: inherit; font-size: 16px; line-height: 1;
+            box-shadow: 0 3px 0 #9d174d;
+        }
+        .arcade-close:active { transform: translateY(3px); box-shadow: 0 0 0 #9d174d; }
+
+        .arcade-screen {
+            position: relative;
+            height: 12rem;
+            margin: 14px 14px 0;
+            overflow: hidden;
+            background: #000;
+            border: 4px solid #7c3aed;
+            box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9), 0 0 14px rgba(124, 58, 237, 0.6);
+        }
+        .arcade-screen img { width: 100%; height: 100%; object-fit: cover; filter: contrast(1.05) saturate(1.2); }
+        .arcade-screen::after {
+            content: "";
+            position: absolute; inset: 0; pointer-events: none;
+            background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+        }
+        .arcade-tag {
+            position: absolute; top: 6px; left: 6px; z-index: 2;
+            padding: 4px 6px;
+            font-size: 8px;
+            background: var(--neon-yellow); color: #1a0b00;
+        }
+
+        .arcade-body { padding: 16px 14px 14px; }
+        .arcade-title {
+            margin: 0;
+            text-align: center;
+            font-size: 13px; line-height: 1.6;
+            color: var(--neon-yellow);
+            text-shadow: 2px 2px 0 #b91c1c, 0 0 12px rgba(250, 204, 21, 0.7);
+        }
+        .arcade-sub {
+            margin: 8px 0 0;
+            text-align: center;
+            font-size: 8px; line-height: 1.9;
+            color: #c4b5fd;
+        }
+        .arcade-label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 9px; letter-spacing: 0.5px;
+            color: var(--neon-cyan);
+        }
+        .arcade-input {
+            width: 100%;
+            padding: 10px;
+            border: 3px solid #7c3aed; border-radius: 0; outline: none;
+            background: #000; color: var(--neon-green);
+            caret-color: var(--neon-green);
+            font-family: 'Courier New', monospace; font-size: 16px; font-weight: 700;
+        }
+        .arcade-input::placeholder { color: #6d5a9c; font-weight: 400; }
+        .arcade-input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 12px rgba(34, 211, 238, 0.6); }
+
+        .arcade-btn {
+            padding: 13px 10px;
+            border: 0; border-radius: 4px; cursor: pointer;
+            font-family: inherit; font-size: 10px; line-height: 1.5; text-transform: uppercase;
+            color: #0a0420;
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+        }
+        .arcade-btn:hover { filter: brightness(1.12); }
+        .arcade-yes { background: #4ade80; box-shadow: 0 5px 0 #15803d, 0 0 0 3px #052e16; }
+        .arcade-no  { background: #f87171; box-shadow: 0 5px 0 #b91c1c, 0 0 0 3px #450a0a; }
+        .arcade-yes:active { transform: translateY(4px); box-shadow: 0 1px 0 #15803d, 0 0 0 3px #052e16; }
+        .arcade-no:active  { transform: translateY(4px); box-shadow: 0 1px 0 #b91c1c, 0 0 0 3px #450a0a; }
+        .arcade-btn.is-selected { filter: brightness(1.25); outline: 3px dashed #fff; outline-offset: 3px; }
+        .arcade-btn.is-selected::before { content: "\25B6  "; }
+
+        .arcade-start {
+            background: var(--neon-yellow);
+            box-shadow: 0 6px 0 #a16207, 0 0 0 3px #422006, 0 0 22px rgba(250, 204, 21, 0.55);
+        }
+        .arcade-start:active { transform: translateY(5px); box-shadow: 0 1px 0 #a16207, 0 0 0 3px #422006, 0 0 22px rgba(250, 204, 21, 0.55); }
+        .arcade-skip {
+            background: transparent; color: #c4b5fd;
+            border: 3px solid #4c1d95;
+        }
+        .arcade-skip:hover { color: #fff; border-color: var(--neon-pink); }
+
+        .arcade-error {
+            margin: 12px 0 0;
+            font-family: 'Courier New', monospace; font-size: 13px; font-weight: 700;
+            color: #fb7185;
+            text-shadow: 0 0 8px rgba(251, 113, 133, 0.7);
+        }
+        .arcade-note {
+            margin: 14px 0 0;
+            text-align: center;
+            font-family: 'Courier New', monospace; font-size: 11px; line-height: 1.5;
+            color: #8b7bb8;
+        }
+        .arcade-insert {
+            margin: 12px 0 0;
+            text-align: center;
+            font-size: 9px; letter-spacing: 1px;
+            color: var(--neon-pink);
+            text-shadow: 0 0 10px rgba(244, 114, 182, 0.8);
+        }
+        .arcade-blink { animation: arcadeBlink 1s steps(2, start) infinite; }
+        @keyframes arcadeBlink { to { visibility: hidden; } }
+        @media (prefers-reduced-motion: reduce) {
+            #cvModal.flex .arcade-cabinet, .arcade-blink { animation: none !important; }
+        }
+
         /* ---------- Video lightbox ---------- */
         #videoLightbox {
             opacity: 0;
@@ -283,10 +452,19 @@
                 <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
             </div>
 
-            <!-- DARK MODE TOGGLE -->
-            <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-                <span class="knob"><i id="themeIcon" class="fa-solid fa-sun"></i></span>
-            </button>
+            <div class="flex items-center gap-3">
+                <!-- PUBLIC UNIQUE-VISITOR COUNTER (stays hidden until the number loads) -->
+                <div id="visitorBadge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600" title="Unique visitors">
+                    <i class="fa-solid fa-eye text-blue-600"></i>
+                    <span id="visitorCount"></span>
+                    <span class="hidden sm:inline font-medium">visitors</span>
+                </div>
+
+                <!-- DARK MODE TOGGLE -->
+                <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <span class="knob"><i id="themeIcon" class="fa-solid fa-sun"></i></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -344,13 +522,16 @@
                 <a href="https://orcid.org/0009-0002-3211-6959" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-sm rounded-lg transition flex items-center gap-2 shadow-sm">
                     <i class="fa-brands fa-orcid text-[#A6CE39]"></i> ORCID
                 </a>
+                <a href="https://github.com/sabbir-hossain111" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-sm rounded-lg transition flex items-center gap-2 shadow-sm">
+                    <i class="fa-brands fa-github text-slate-800"></i> GitHub
+                </a>
             </div>
         </div>
         
         <!-- COVER IMAGE + OBJECTIVE BANNER (stacked together, sized down from before) -->
         <div class="flex flex-col items-center gap-4 shrink-0 w-full max-w-xs sm:max-w-sm">
             <!-- RESUME / CV BUTTON -->
-            <a href="CV.pdf" target="_blank" rel="noopener noreferrer"
+            <a id="cvBtn" href="CV.pdf" target="_blank" rel="noopener noreferrer"
                class="w-full flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-lg shadow-sm">
                 <i class="fa-solid fa-file-pdf"></i> Check my CV
             </a>
@@ -1037,9 +1218,9 @@
                     <div class="space-y-3">
                         <div class="flex items-start gap-3">
                             <i class="fa-solid fa-envelope text-blue-600 w-4 mt-0.5"></i>
-                            <div class="space-y-2.5">
+                            <div class="space-y-3">
                                 <div>
-                                    <p class="text-xs text-slate-400 font-semibold uppercase">Email</p>
+                                    <p class="text-xs text-slate-400 font-semibold uppercase">Email (Gmail)</p>
                                     <span class="text-slate-800 font-mono text-sm select-all">sabbir00hassain@gmail.com</span>
                                 </div>
                                 <!-- GMAIL COMPOSE BUTTON + REASSURING DESCRIPTION -->
@@ -1053,8 +1234,25 @@
                                         Opens a new Gmail draft already addressed to me. Nothing is sent until you press Send.
                                     </p>
                                 </div>
+
+                                <div class="pt-1">
+                                    <p class="text-xs text-slate-400 font-semibold uppercase">Email (Outlook)</p>
+                                    <span class="text-slate-800 font-mono text-sm select-all">sabbir00hassain@outlook.com</span>
+                                </div>
+                                <!-- OUTLOOK COMPOSE BUTTON + REASSURING DESCRIPTION -->
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+                                    <a href="https://outlook.live.com/mail/0/deeplink/compose?to=sabbir00hassain@outlook.com&subject=Portfolio%20Inquiry"
+                                       target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs rounded-lg shadow-sm">
+                                        <i class="fa-brands fa-microsoft"></i> Email me on Outlook
+                                    </a>
+                                    <p class="text-xs text-slate-500 leading-snug max-w-[14rem]">
+                                        Opens a new Outlook draft already addressed to me. Nothing is sent until you press Send.
+                                    </p>
+                                </div>
+
                                 <p class="text-[11px] text-slate-400">
-                                    Not using Gmail? <a href="mailto:sabbir00hassain@gmail.com?subject=Portfolio%20Inquiry" class="text-blue-600 hover:underline">Open your default mail app</a> instead.
+                                    Not using Gmail or Outlook? <a href="mailto:sabbir00hassain@gmail.com?subject=Portfolio%20Inquiry" class="text-blue-600 hover:underline">Open your default mail app</a> instead.
                                 </p>
                             </div>
                         </div>
@@ -1092,6 +1290,9 @@
                             <a href="https://orcid.org/0009-0002-3211-6959" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-blue-600 transition flex items-center gap-1 font-medium text-xs">
                                 <i class="fa-brands fa-orcid"></i> ORCID
                             </a>
+                            <a href="https://github.com/sabbir-hossain111" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-blue-600 transition flex items-center gap-1 font-medium text-xs">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -1109,6 +1310,60 @@
         <div class="max-w-4xl max-h-[85vh] relative" onclick="event.stopPropagation()">
             <button onclick="closeCert()" class="absolute -top-10 right-0 text-white text-3xl hover:text-slate-300">&times;</button>
             <img id="lightboxTarget" src="" alt="Certificate View" class="max-w-full max-h-[80vh] rounded shadow-2xl border border-slate-800">
+        </div>
+    </div>
+
+    <!-- CV POPUP (ARCADE THEME): cat meme + optional visitor form (opens when "Check my CV" is clicked) -->
+    <div id="cvModal" onclick="closeCvModal()" class="fixed inset-0 z-[998] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="arcade-cabinet" onclick="event.stopPropagation()">
+            <div class="arcade-hud">
+                <span class="arcade-p1">1UP</span>
+                <span class="arcade-hi">&#9733; HI-SCORE 23.33</span>
+            </div>
+            <button type="button" class="arcade-close" onclick="closeCvModal()" aria-label="Close">&times;</button>
+
+            <div class="arcade-screen">
+                <span class="arcade-tag">BONUS STAGE</span>
+                <img id="cvMemeImg" src="image/cat meme.jpg" alt="Cat meme"
+                     onerror="this.style.display='none'; document.getElementById('cvMemeFallback').classList.remove('hidden');">
+                <div id="cvMemeFallback" class="hidden absolute inset-0 flex items-center justify-center text-6xl" style="background:#12062e;">&#128569;</div>
+            </div>
+
+            <div class="arcade-body">
+                <h3 class="arcade-title">WAIT! NEW CHALLENGER?</h3>
+                <p class="arcade-sub">OPTIONAL BONUS ROUND.<br>YOU CAN SKIP IT ANYTIME.</p>
+
+                <label class="block" style="margin-top:16px;">
+                    <span class="arcade-label">&#9654; YOUR NAME</span>
+                    <input id="cvName" type="text" autocomplete="name" placeholder="e.g. Dr. Rahman" class="arcade-input">
+                </label>
+                <label class="block" style="margin-top:14px;">
+                    <span class="arcade-label">&#9654; YOUR MAIL</span>
+                    <input id="cvMail" type="email" autocomplete="email" placeholder="name@domain.com" class="arcade-input">
+                </label>
+                <label class="block" style="margin-top:14px;">
+                    <span class="arcade-label">&#9654; YOUR PROFESSION</span>
+                    <input id="cvProf" type="text" placeholder="e.g. Professor, Student, Recruiter" class="arcade-input">
+                </label>
+
+                <div style="margin-top:16px;">
+                    <span class="arcade-label">&#9654; DO YOU KNOW ME?</span>
+                    <div class="grid grid-cols-2 gap-3" style="margin-top:4px;">
+                        <button type="button" data-know="Yes" class="cv-know arcade-btn arcade-yes">YES</button>
+                        <button type="button" data-know="No" class="cv-know arcade-btn arcade-no">NO</button>
+                    </div>
+                </div>
+
+                <p id="cvError" class="hidden arcade-error"></p>
+
+                <div style="margin-top:20px; display:flex; flex-direction:column; gap:12px;">
+                    <button type="button" id="cvSubmit" class="arcade-btn arcade-start">&#9654; SUBMIT &amp; OPEN CV</button>
+                    <button type="button" id="cvSkip" class="arcade-btn arcade-skip">SKIP &mdash; JUST OPEN CV</button>
+                </div>
+
+                <p class="arcade-note">Anything you enter is sent only to Sabbir, by email.</p>
+                <p class="arcade-insert arcade-blink">INSERT COIN</p>
+            </div>
         </div>
     </div>
 
@@ -1563,5 +1818,157 @@
         })();
     </script>
 
+
+    <!-- UNIQUE VISITOR COUNTER (Abacus, free, no signup) -->
+    <script>
+        (function () {
+            // Counts each browser once, then shows the public total in the top corner.
+            const NAMESPACE = 'sabbir-hossain111-portfolio';
+            const KEY = 'unique-visitors';
+            const FLAG = 'sh_portfolio_counted_v1';
+            const badge = document.getElementById('visitorBadge');
+            const out = document.getElementById('visitorCount');
+            if (!badge || !out) return;
+
+            let alreadyCounted = false;
+            try {
+                // Open your site once with ?nocount at the end to stop YOUR browser from being counted.
+                if (/[?&]nocount/.test(location.search)) localStorage.setItem(FLAG, 'owner');
+                alreadyCounted = !!localStorage.getItem(FLAG);
+            } catch (e) {
+                alreadyCounted = true; // storage blocked: only read the number, never inflate it
+            }
+
+            const url = 'https://abacus.jasoncameron.dev/' + (alreadyCounted ? 'get/' : 'hit/') + NAMESPACE + '/' + KEY;
+            fetch(url)
+                .then(function (r) { return r.json(); })
+                .then(function (d) {
+                    if (!alreadyCounted) { try { localStorage.setItem(FLAG, '1'); } catch (e) {} }
+                    if (d && typeof d.value === 'number') {
+                        out.textContent = d.value.toLocaleString('en-US');
+                        badge.classList.remove('hidden');
+                        badge.classList.add('flex');
+                    }
+                })
+                .catch(function () { /* counter simply stays hidden */ });
+        })();
+    </script>
+
+    <!-- CV POPUP: meme, sound effect, optional form -->
+    <script>
+        // ---- "uiii" meme sound: plays image/uiii.mp3 if you add it, otherwise a built-in synthesized version ----
+        function synthUiii() {
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                const ctx = new AC(), t = ctx.currentTime;
+                const osc = ctx.createOscillator(), vib = ctx.createOscillator(), vibGain = ctx.createGain();
+                const formant = ctx.createBiquadFilter(), gain = ctx.createGain();
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(320, t);
+                osc.frequency.exponentialRampToValueAtTime(1150, t + 0.28);
+                osc.frequency.setValueAtTime(1150, t + 0.28);
+                vib.frequency.value = 7; vibGain.gain.value = 28;
+                vib.connect(vibGain); vibGain.connect(osc.frequency);
+                formant.type = 'bandpass'; formant.frequency.value = 2400; formant.Q.value = 1.2;
+                gain.gain.setValueAtTime(0.0001, t);
+                gain.gain.exponentialRampToValueAtTime(0.35, t + 0.05);
+                gain.gain.setValueAtTime(0.35, t + 0.7);
+                gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.0);
+                osc.connect(formant); formant.connect(gain); gain.connect(ctx.destination);
+                osc.start(t); vib.start(t); osc.stop(t + 1.05); vib.stop(t + 1.05);
+                setTimeout(function () { ctx.close(); }, 1500);
+            } catch (e) {}
+        }
+        function playUiii() {
+            let done = false;
+            const fallback = function () { if (!done) { done = true; synthUiii(); } };
+            try {
+                const a = new Audio('image/uiii.mp3');
+                a.volume = 0.9;
+                a.addEventListener('error', fallback);
+                const p = a.play();
+                if (p && p.catch) p.catch(fallback);
+            } catch (e) { fallback(); }
+        }
+
+        // ---- popup logic ----
+        const CV_URL = 'CV.pdf';
+        // STEP: paste your free Web3Forms access key (web3forms.com) to receive the form answers by email.
+        const WEB3FORMS_KEY = 'YOUR-WEB3FORMS-ACCESS-KEY-HERE';
+        const cvModal = document.getElementById('cvModal');
+        const cvErr = document.getElementById('cvError');
+        let cvKnows = '';
+
+        function openCvModal() {
+            cvErr.classList.add('hidden');
+            cvModal.classList.remove('hidden');
+            requestAnimationFrame(function () { cvModal.classList.add('flex'); });
+        }
+        function closeCvModal() {
+            cvModal.classList.remove('flex');
+            setTimeout(function () { cvModal.classList.add('hidden'); }, 250);
+        }
+        function openCvFile() {
+            const w = window.open(CV_URL, '_blank');
+            if (w) { try { w.opener = null; } catch (e) {} }
+        }
+
+        document.getElementById('cvBtn').addEventListener('click', function (e) {
+            e.preventDefault();
+            playUiii();
+            openCvModal();
+        });
+
+        document.querySelectorAll('.cv-know').forEach(function (b) {
+            b.addEventListener('click', function () {
+                cvKnows = b.dataset.know;
+                document.querySelectorAll('.cv-know').forEach(function (x) {
+                    x.classList.toggle('is-selected', x === b);
+                });
+            });
+        });
+
+        document.getElementById('cvSkip').addEventListener('click', function () {
+            openCvFile();
+            closeCvModal();
+        });
+
+        document.getElementById('cvSubmit').addEventListener('click', function () {
+            const name = document.getElementById('cvName').value.trim();
+            const mail = document.getElementById('cvMail').value.trim();
+            const prof = document.getElementById('cvProf').value.trim();
+            if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) {
+                cvErr.textContent = 'That email looks incomplete. Fix it, or leave it blank.';
+                cvErr.classList.remove('hidden');
+                return;
+            }
+            openCvFile(); // open first, so the browser does not block the new tab
+
+            const answered = name || mail || prof || cvKnows;
+            if (answered && WEB3FORMS_KEY.indexOf('YOUR-') !== 0) {
+                const payload = {
+                    access_key: WEB3FORMS_KEY,
+                    subject: 'Someone opened your CV',
+                    from_name: 'Portfolio CV button',
+                    name: name || '(not given)',
+                    profession: prof || '(not given)',
+                    knows_you: cvKnows || '(not answered)'
+                };
+                if (mail) payload.email = mail;
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(payload),
+                    keepalive: true
+                }).catch(function () {});
+            }
+            closeCvModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && cvModal.classList.contains('flex')) closeCvModal();
+        });
+    </script>
 </body>
 </html>
