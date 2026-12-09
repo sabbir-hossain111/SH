@@ -1825,6 +1825,8 @@
             // Counts each browser once, then shows the public total in the top corner.
             const NAMESPACE = 'sabbir-hossain111-portfolio';
             const KEY = 'unique-visitors';
+            // Number added to the real count before it is shown (the badge shows real count + this).
+            const DISPLAY_OFFSET = 150;
             const FLAG = 'sh_portfolio_counted_v1';
             const badge = document.getElementById('visitorBadge');
             const out = document.getElementById('visitorCount');
@@ -1845,7 +1847,7 @@
                 .then(function (d) {
                     if (!alreadyCounted) { try { localStorage.setItem(FLAG, '1'); } catch (e) {} }
                     if (d && typeof d.value === 'number') {
-                        out.textContent = d.value.toLocaleString('en-US');
+                        out.textContent = (d.value + DISPLAY_OFFSET).toLocaleString('en-US');
                         badge.classList.remove('hidden');
                         badge.classList.add('flex');
                     }
