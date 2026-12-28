@@ -437,6 +437,76 @@
             transform: translateX(1.35rem);
             color: #60a5fa;
         }
+
+        /* ---------- New Year snow: layer + on/off switch ---------- */
+        #snowLayer {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100vh;
+            overflow: hidden;
+            contain: strict;          /* tells the browser the snow never affects the page layout */
+            z-index: 60;              /* above the page and nav, below the popups */
+            pointer-events: none;     /* clicks and scrolling pass straight through */
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        #snowLayer.snowing { opacity: 1; }
+        #snowLayer span {
+            position: absolute;
+            top: -20px;
+            will-change: transform;
+            background: radial-gradient(circle, #7eb0ee 45%, transparent 72%);   /* blue tint: white is invisible on the light theme */
+        }
+        html.dark #snowLayer span { background: radial-gradient(circle, #fff 45%, transparent 72%); }
+        #snowLayer span.crystal { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' fill='none' stroke='%237eb0ee' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0-10V10M0-6L-3-9M0-6L3-9M0 6L-3 9M0 6L3 9' transform='rotate(0)'/%3E%3Cpath d='M0-10V10M0-6L-3-9M0-6L3-9M0 6L-3 9M0 6L3 9' transform='rotate(60)'/%3E%3Cpath d='M0-10V10M0-6L-3-9M0-6L3-9M0 6L-3 9M0 6L3 9' transform='rotate(120)'/%3E%3C/svg%3E") center / contain no-repeat; }
+        html.dark #snowLayer span.crystal { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0-10V10M0-6L-3-9M0-6L3-9M0 6L-3 9M0 6L3 9' transform='rotate(0)'/%3E%3Cpath d='M0-10V10M0-6L-3-9M0-6L3-9M0 6L-3 9M0 6L3 9' transform='rotate(60)'/%3E%3Cpath d='M0-10V10M0-6L-3-9M0-6L3-9M0 6L-3 9M0 6L3 9' transform='rotate(120)'/%3E%3C/svg%3E") center / contain no-repeat; }
+        #snowToggle {
+            position: relative;
+            width: 3rem;
+            height: 1.65rem;
+            border-radius: 999px;
+            background: #cbd5e1;
+            border: none;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.3s ease;
+        }
+        html.dark #snowToggle { background: #334155; }
+        #snowToggle[aria-checked="true"],
+        html.dark #snowToggle[aria-checked="true"] { background: #3b82f6; }
+        #snowToggle .knob {
+            position: absolute;
+            top: 2px; left: 2px;
+            width: 1.25rem; height: 1.25rem;
+            border-radius: 999px;
+            background: white;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+            transition: transform 0.35s cubic-bezier(.16,.84,.44,1), color 0.3s ease;
+        }
+        #snowToggle[aria-checked="true"] .knob {
+            transform: translateX(1.35rem);
+            color: #2563eb;
+        }
+        @media print { #snowLayer { display: none !important; } }
+
+        /* Keep the nav bar tidy now that it holds two switches */
+        @media (min-width: 768px) and (max-width: 1023px) {   /* tablets: links go on their own row */
+            nav.sticky > div { flex-wrap: wrap; row-gap: 0.75rem; }
+            nav.sticky > div > .hidden { order: 3; width: 100%; justify-content: center; }
+            section { scroll-margin-top: 2.5rem; }
+        }
+        @media (max-width: 400px) {                           /* small phones: slightly smaller switches */
+            nav.sticky > div { padding-left: 1rem; padding-right: 1rem; }
+            #snowToggle, #themeToggle { width: 2.5rem; }
+            #snowToggle[aria-checked="true"] .knob,
+            html.dark #themeToggle .knob { transform: translateX(0.9rem); }
+        }
+        @media (max-width: 340px) {
+            nav.sticky > div > a { font-size: 1rem; }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased">
@@ -445,7 +515,7 @@
     <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
         <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#" class="font-bold text-xl tracking-tight text-slate-900">Sabbir<span class="text-blue-600">Hossain.</span></a>
-            <div class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+            <div class="hidden md:flex space-x-4 text-sm font-medium text-slate-600">
                 <a href="#about" class="hover:text-blue-600 transition">About</a>
                 <a href="#research" class="hover:text-blue-600 transition">Research</a>
                 <a href="#certificates" class="hover:text-blue-600 transition">Certificates</a>
@@ -456,13 +526,18 @@
                 <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
             </div>
 
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2">
                 <!-- PUBLIC UNIQUE-VISITOR COUNTER (stays hidden until the number loads) -->
                 <div id="visitorBadge" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-600" title="Unique visitors">
                     <i class="fa-solid fa-eye text-blue-600"></i>
                     <span id="visitorCount"></span>
                     <span class="hidden sm:inline font-medium">visitors</span>
                 </div>
+
+                <!-- NEW YEAR SNOW TOGGLE -->
+                <button id="snowToggle" type="button" role="switch" aria-checked="false" aria-label="New Year snow effect" title="New Year snow: on / off">
+                    <span class="knob"><i class="fa-solid fa-snowflake"></i></span>
+                </button>
 
                 <!-- DARK MODE TOGGLE -->
                 <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
@@ -2004,6 +2079,109 @@
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Escape' && cvModal.classList.contains('flex')) closeCvModal();
         });
+    </script>
+
+    <!-- NEW YEAR SNOW EFFECT (no library; the browser's animation engine moves the flakes, not a JavaScript loop) -->
+    <script>
+        (function () {
+            // ---- Settings you can change ----
+            const ON_BY_DEFAULT = true;   // after the season, set this to false: the switch stays, but snow starts off
+            const MAX_FLAKES = 45;        // for large screens; phones automatically get about 12 to 16
+
+            const MIN_FLAKES = 10;
+            const STORE_KEY = 'sh_snow';
+            const toggle = document.getElementById('snowToggle');
+            if (!toggle || !Element.prototype.animate) return;
+
+            let layer = null, checkTimer = 0;
+
+            function addFlake() {
+                const depth = Math.random();               // 0 = far away, 1 = close
+                const crystal = depth > 0.6;
+                const size = crystal ? 10 + (depth - 0.6) * 15 : 4 + depth * 6;
+                const flake = document.createElement('span');
+                if (crystal) flake.className = 'crystal';
+                flake.style.left = (Math.random() * 100) + '%';
+                flake.style.width = flake.style.height = size + 'px';
+                flake.style.opacity = 0.4 + depth * 0.5;
+                layer.appendChild(flake);
+
+                // One full trip from top to bottom, swaying gently from side to side
+                const sway = 10 + Math.random() * 22;
+                const swings = 2 + Math.random() * 2;
+                const phase = Math.random() * 6.28;
+                const turn = (Math.random() - 0.5) * 540;
+                const steps = 28, path = [];
+                for (let i = 0; i <= steps; i++) {
+                    const p = i / steps;
+                    const x = Math.sin(phase + p * swings * 6.28) * sway;
+                    path.push({ transform: 'translate3d(' + x.toFixed(1) + 'px,' + (p * 106).toFixed(2) + 'vh,0) rotate(' + (p * turn).toFixed(1) + 'deg)' });
+                }
+                const time = (32 - depth * 16) * 1000 * (0.85 + Math.random() * 0.3);
+                // The negative delay starts each flake part-way down, so the screen is filled at once
+                flake.animate(path, { duration: time, delay: -Math.random() * time, iterations: Infinity });
+            }
+
+            // Short speed test after the snow starts: if this device struggles, use fewer flakes
+            function checkSpeed(testsLeft) {
+                const current = layer;
+                let last = 0, total = 0, count = 0;
+                requestAnimationFrame(function tick(now) {
+                    if (layer !== current || document.hidden) return;
+                    const ms = now - last;
+                    if (last && ms < 200) { total += ms; count++; }
+                    last = now;
+                    if (count < 60) { requestAnimationFrame(tick); return; }
+                    if (total / count > 19) {
+                        const keep = Math.max(MIN_FLAKES, Math.round(layer.children.length * 0.6));
+                        while (layer.children.length > keep) layer.lastChild.remove();
+                    }
+                    if (testsLeft > 1) checkTimer = setTimeout(checkSpeed, 2500, testsLeft - 1);
+                });
+            }
+
+            function start() {
+                if (layer) return;
+                layer = document.createElement('div');
+                layer.id = 'snowLayer';
+                layer.setAttribute('aria-hidden', 'true');
+                const count = Math.round(window.innerWidth * window.innerHeight / 21000);
+                for (let i = Math.max(MIN_FLAKES, Math.min(MAX_FLAKES, count)); i > 0; i--) addFlake();
+                document.body.appendChild(layer);
+                requestAnimationFrame(function () { if (layer) layer.classList.add('snowing'); });
+                checkTimer = setTimeout(checkSpeed, 1500, 4);
+            }
+
+            // Off means fully off: fade out, then remove every flake from the page
+            function stop() {
+                if (!layer) return;
+                const old = layer;
+                layer = null;
+                clearTimeout(checkTimer);
+                old.classList.remove('snowing');
+                setTimeout(function () { old.remove(); }, 600);
+            }
+
+            // ---- Switch: remembers the visitor's choice ----
+            let isOn = ON_BY_DEFAULT && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            try {
+                const saved = localStorage.getItem(STORE_KEY);
+                if (saved) isOn = saved === 'on';
+            } catch (e) {}
+            toggle.setAttribute('aria-checked', String(isOn));
+
+            toggle.addEventListener('click', function () {
+                isOn = !isOn;
+                toggle.setAttribute('aria-checked', String(isOn));
+                try { localStorage.setItem(STORE_KEY, isOn ? 'on' : 'off'); } catch (e) {}
+                if (isOn) start(); else stop();
+            });
+
+            // Wait until the browser is free, so the snow never delays the page itself
+            const begin = function () { if (isOn) start(); };
+            if ('requestIdleCallback' in window) requestIdleCallback(begin, { timeout: 1500 });
+            else setTimeout(begin, 400);
+        })();
     </script>
 </body>
 </html>
